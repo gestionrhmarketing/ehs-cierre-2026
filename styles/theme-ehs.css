@@ -1,0 +1,61 @@
+/*
+ * Paleta oficial — EHS Integral | Cierre anual 2026
+ * Azul corporativo oficial EHS Integral: #1C5E98 / #355A92 / #3F70B2
+ * con profundidad en azul marino corporativo #143B63 y neutros grafito/pizarra.
+ * Sin rojo, sin naranja y sin celeste ajenos a la marca.
+ * Tipografía numérica: DM Sans cargada 100% localmente.
+ */
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/dm-sans-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Superficies dominantes: Neutros arquitectónicos oscuros */
+  --bg-canvas: #090c12;
+  --bg-slate-deep: #0e131c;
+  --bg-slate-mid: #141a24;
+  --bg-slate-soft: #1d2533;
+
+  /* Azul corporativo oficial EHS Integral */
+  --brand-blue: #1c5e98;
+  --brand-blue-wordmark: #355a92;
+  --brand-blue-bright: #3f70b2;
+  --brand-blue-deep: #143b63;
+  --brand-blue-dark: #0e2947;
+  --brand-blue-soft: rgba(28, 94, 152, 0.24);
+  --brand-blue-line: rgba(63, 112, 178, 0.62);
+
+  /* Neutros para gráficas, pistas y elementos de apoyo */
+  --neutral-light: #c5cedb;
+  --neutral-mid: #7d899c;
+  --neutral-dark: #2c3442;
+
+  /* Paneles oscuros editoriales bien definidos (borde a borde) */
+  --panel-dark: rgba(13, 17, 24, 0.92);
+  --panel-elevated: rgba(20, 26, 36, 0.86);
+  --panel-track: rgba(27, 34, 46, 0.86);
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --panel-border-strong: rgba(255, 255, 255, 0.22);
+
+  /* Retícula arquitectónica fina */
+  --grid-line: rgba(255, 255, 255, 0.042);
+  --grid-line-panel: rgba(255, 255, 255, 0.052);
+
+  /* Contraste tipográfico */
+  --text-primary: #ffffff;
+  --text-secondary: #d6dde8;
+  --text-muted: #93a0b5;
+
+  /* Aire editorial interior compartido entre encabezado y contenido */
+  --stage-pad-x: clamp(56px, 6vw, 108px);
+
+  /* Tipografía 100% local (DM Sans para todas las cifras) */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-num: "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+}
