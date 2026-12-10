@@ -10,23 +10,23 @@
   <link rel="stylesheet" href="./styles/stage.css" />
 </head>
 <body>
-  <!-- Fondo arquitectónico oscuro + retícula fina + luz diagonal azul corporativo -->
+  <!-- Fondo arquitectónico grafito + retícula fina + luz diagonal azul oficial EHS -->
   <div class="backdrop" aria-hidden="true">
     <div class="backdrop-grid"></div>
     <div class="backdrop-beam"></div>
     <div class="backdrop-beam backdrop-beam--secondary"></div>
   </div>
 
-  <!-- Barra superior editorial con aire superior -->
+  <!-- Barra superior editorial -->
   <header class="chrome-bar">
-    <div class="brand-mark" aria-label="EHS Integral">
+    <div class="brand-mark" aria-label="EHS Integral — Consultores Expertos">
       <img class="brand-logo" src="./assets/img/ehs-logo-blanco.png" alt="EHS Integral — Consultores Expertos" />
     </div>
 
     <div class="chrome-controls">
       <div class="chapter-pill" aria-live="polite">
         <strong id="chapterCurrent">01</strong>
-        <span class="chapter-total">/ 06</span>
+        <span id="chapterTotal">/ 12</span>
         <span class="sep" aria-hidden="true">·</span>
         <span id="chapterName">Portada</span>
       </div>
@@ -50,13 +50,13 @@
   <main id="scrollRunway" class="scroll-runway" aria-label="Presentación de cierre anual 2026 de EHS Integral">
     <div class="sticky-stage">
       <div class="stage-canvas" aria-hidden="true">
-        <svg id="luminousSvg" class="luminous-svg" role="img" aria-label="Marco arquitectónico azul corporativo evolutivo"></svg>
+        <svg id="luminousSvg" class="luminous-svg" role="img" aria-label="Panel arquitectónico azul evolutivo"></svg>
       </div>
       <div id="scenesLayer" class="scenes-layer"></div>
     </div>
   </main>
 
-  <!-- Modo lectura para móvil y prefers-reduced-motion -->
+  <!-- Modo flujo normal para móvil y prefers-reduced-motion -->
   <main id="staticFlow" class="static-flow" aria-label="Presentación de cierre anual 2026 de EHS Integral (modo lectura)"></main>
 
   <!-- Progreso general -->

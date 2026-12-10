@@ -1,8 +1,8 @@
 /*
  * Paleta oficial — EHS Integral | Cierre anual 2026
- * Azul corporativo oficial EHS Integral: #1C5E98 / #355A92 / #3F70B2
- * con profundidad en azul marino corporativo #143B63 y neutros grafito/pizarra.
- * Sin rojo, sin naranja y sin celeste ajenos a la marca.
+ * Base visual 1:1 de la plantilla editorial en grafito (#0B0D11 / #11141A),
+ * retícula fina, blanco puro y grises neutros (#A3AAB6 / #747C8A) para 2025,
+ * sustituyendo el acento únicamente por el azul corporativo oficial de EHS Integral.
  * Tipografía numérica: DM Sans cargada 100% localmente.
  */
 
@@ -15,47 +15,45 @@
 }
 
 :root {
-  /* Superficies dominantes: Neutros arquitectónicos oscuros */
-  --bg-canvas: #090c12;
-  --bg-slate-deep: #0e131c;
-  --bg-slate-mid: #141a24;
-  --bg-slate-soft: #1d2533;
+  /* Superficies dominantes: Grafito editorial exacto */
+  --bg-canvas: #0b0d11;
+  --bg-graphite-deep: #11141a;
+  --bg-graphite-mid: #191d25;
+  --bg-graphite-soft: #242933;
 
   /* Azul corporativo oficial EHS Integral */
-  --brand-blue: #1c5e98;
-  --brand-blue-wordmark: #355a92;
-  --brand-blue-bright: #3f70b2;
-  --brand-blue-deep: #143b63;
-  --brand-blue-dark: #0e2947;
-  --brand-blue-soft: rgba(28, 94, 152, 0.24);
-  --brand-blue-line: rgba(63, 112, 178, 0.62);
+  --brand-accent: #1c5e98;
+  --brand-accent-bright: #3f70b2;
+  --brand-accent-deep: #143b63;
+  --brand-accent-dark: #0f3052;
+  --brand-accent-soft: rgba(28, 94, 152, 0.22);
 
-  /* Neutros para gráficas, pistas y elementos de apoyo */
-  --neutral-light: #c5cedb;
-  --neutral-mid: #7d899c;
-  --neutral-dark: #2c3442;
+  /* Grises neutros para datos comparativos (2025) */
+  --comp-gray-light: #a3aab6;
+  --comp-gray-mid: #747c8a;
+  --comp-gray-dark: #383e49;
 
-  /* Paneles oscuros editoriales bien definidos (borde a borde) */
-  --panel-dark: rgba(13, 17, 24, 0.92);
-  --panel-elevated: rgba(20, 26, 36, 0.86);
-  --panel-track: rgba(27, 34, 46, 0.86);
-  --panel-border: rgba(255, 255, 255, 0.12);
-  --panel-border-strong: rgba(255, 255, 255, 0.22);
+  /* Paneles oscuros editoriales bien definidos */
+  --panel-dark: rgba(15, 18, 24, 0.9);
+  --panel-elevated: rgba(24, 28, 36, 0.84);
+  --panel-track: rgba(29, 34, 43, 0.82);
+  --panel-border: rgba(255, 255, 255, 0.13);
+  --panel-border-strong: rgba(255, 255, 255, 0.24);
 
   /* Retícula arquitectónica fina */
-  --grid-line: rgba(255, 255, 255, 0.042);
-  --grid-line-panel: rgba(255, 255, 255, 0.052);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --grid-line-panel: rgba(255, 255, 255, 0.055);
 
   /* Contraste tipográfico */
   --text-primary: #ffffff;
-  --text-secondary: #d6dde8;
-  --text-muted: #93a0b5;
+  --text-secondary: #d7dbe2;
+  --text-muted: #98a0ae;
 
-  /* Aire editorial interior compartido entre encabezado y contenido */
+  /* Márgenes editoriales compartidos entre encabezado y contenido */
   --stage-pad-x: clamp(56px, 6vw, 108px);
 
-  /* Tipografía 100% local (DM Sans para todas las cifras) */
+  /* Tipografía 100% local (DM Sans para cifras) */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-num: "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --font-num: "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
 }

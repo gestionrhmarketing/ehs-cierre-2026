@@ -1,16 +1,21 @@
 /**
  * Motor de scroll nativo, navegación por teclado y pantalla completa.
- * - NUNCA secuestra la rueda del mouse ni el trackpad (sin preventDefault en wheel).
+ * - NUNCA secuestra la rueda del mouse (sin preventDefault en wheel).
  * - NUNCA avanza automáticamente.
- * - Al detener el scroll, el relato y la transformación se detienen en el punto exacto.
+ * - Al dejar de desplazar, el relato se detiene en el punto exacto.
  */
 
 function clamp(v, min = 0, max = 1) {
   return v < min ? min : v > max ? max : v;
 }
 
-export function initScrollEngine({ runwayEl, chapterCount, chapterAnchors, onProgress, onChapterChange }) {
-  const anchors = chapterAnchors || [0.38, 1.56, 2.68, 3.58, 4.58, 5.76];
+export function initScrollEngine({ runwayEl, chapterCount, onProgress, onChapterChange }) {
+  const CHAPTER_ANCHORS = Array.from({ length: chapterCount }, (_, idx) => {
+    if (idx === 0) return 0.0;
+    if (idx === 1) return 1.56;
+    if (idx === chapterCount - 1) return chapterCount - 0.24;
+    return idx + 0.52;
+  });
 
   let rafId = null;
   let lastChapter = -1;
@@ -54,7 +59,7 @@ export function initScrollEngine({ runwayEl, chapterCount, chapterAnchors, onPro
   function scrollToChapter(index) {
     const clampedIdx = Math.min(chapterCount - 1, Math.max(0, index));
     const maxScroll = getMaxScroll();
-    const targetT = anchors[clampedIdx] ?? clampedIdx + 0.5;
+    const targetT = CHAPTER_ANCHORS[clampedIdx] ?? clampedIdx + 0.5;
     const targetY = Math.round((targetT / chapterCount) * maxScroll);
     window.scrollTo({ top: targetY, behavior: 'smooth' });
   }
