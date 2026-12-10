@@ -91,23 +91,22 @@ function buildDesktopScenes(container, data) {
       <div class="split-copy">
         <div class="kicker">${c3.kicker}</div>
         <h2 class="scene-title">${c3.title}</h2>
-        <div class="period-badge">${c3.periodLabel}</div>
         <div class="hero-number">${formatMXN(c3.totals.y2026)}<span class="currency">${c3.unit}</span></div>
         <div class="delta-line">
           <span>frente a ${formatMXN(c3.totals.y2025)} MXN en 2025</span>
-          <span class="delta-pill">+${formatMXN(c3.totals.diff)}</span>
+          <span class="delta-pill">+${c3.totals.growthPct}%</span>
         </div>
         <div class="sub-metrics">
           <div class="metric-row">
-            <span>Mejor mes · Octubre</span>
-            <strong>${formatMXN(c3.highlights[0].amount)} MXN</strong>
+            <span>Diferencia acumulada (ene–nov)</span>
+            <strong>+${formatMXN(c3.totals.diff)} MXN</strong>
           </div>
           <div class="metric-row">
-            <span>Segundo pico · Junio</span>
-            <strong>${formatMXN(c3.highlights[1].amount)} MXN</strong>
+            <span>Mes de mayor cobranza 2026 · Octubre</span>
+            <strong>${formatMXN(c3.highlights[0].amount)} MXN</strong>
           </div>
         </div>
-        <p class="editorial-note">${c3.note}</p>
+        <p class="editorial-note">2026 superó a 2025 en 7 de 11 meses. Pico de cobranza 2026 en Octubre (${formatMXN(c3.highlights[0].amount)} MXN).</p>
       </div>
       <div></div>
     </article>

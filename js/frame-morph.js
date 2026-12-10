@@ -222,7 +222,7 @@ export function createFrameMorph(svgEl, data) {
   el('text', { x: mL + 20, y: '177', fill: '#ffffff', 'font-size': '14', 'font-weight': '600', 'font-family': NUM_FONT }, gIng).textContent = '2026';
   el('rect', { x: mL + 82, y: '166', width: '12', height: '12', rx: '3', fill: '#9ca3af' }, gIng);
   el('text', { x: mL + 102, y: '177', fill: '#d7dbe2', 'font-size': '14', 'font-weight': '500', 'font-family': NUM_FONT }, gIng).textContent = '2025';
-  el('text', { x: mR, y: '177', 'text-anchor': 'end', fill: '#d7dbe2', 'font-size': '14', 'font-weight': '600' }, gIng).textContent = '7 de 11 meses arriba de 2025';
+  el('text', { x: mR, y: '177', 'text-anchor': 'end', fill: '#d7dbe2', 'font-size': '14', 'font-weight': '600' }, gIng).textContent = 'Solo EHS · Cobranza ene–nov';
 
   const ingMax = chIng.scaleMax;
   const ingSlot = (mR - mL) / chIng.months.length;
@@ -249,7 +249,7 @@ export function createFrameMorph(svgEl, data) {
     return { r25, r26, h25, h26 };
   });
 
-  el('text', { x: (mL + mR) / 2, y: '726', 'text-anchor': 'middle', fill: '#98a0ae', 'font-size': '12.5' }, gIng).textContent = 'Enero–noviembre · Solo EHS · Picos 2026 en Junio ($901k) y Octubre ($1.37M)';
+  el('text', { x: (mL + mR) / 2, y: '726', 'text-anchor': 'middle', fill: '#98a0ae', 'font-size': '12.5' }, gIng).textContent = '7 de 11 meses arriba de 2025 (Feb, May, Jun, Ago, Sep, Oct, Nov)';
 
   // ========================================================================
   // 3. NÚMERO DE SERVICIOS (Cursos 262 vs 273 + Servicios 133 vs 195 + Pendientes)
