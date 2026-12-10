@@ -68,14 +68,15 @@ export function createFrameMorph(svgEl, data) {
 
   const chFact = data.chapters[1];
   const chMensual = data.chapters[2];
-  const chServ = data.chapters[3];
-  const chMetas26 = data.chapters[4];
-  const chCartera = data.chapters[5];
-  const chPersonas = data.chapters[6];
-  const chAprend = data.chapters[7];
-  const chCrec = data.chapters[8];
-  const chMetas27 = data.chapters[9];
-  const chCierre = data.chapters[10];
+  const chIng = data.chapters[3];
+  const chServ = data.chapters[4];
+  const chMetas26 = data.chapters[5];
+  const chCartera = data.chapters[6];
+  const chPersonas = data.chapters[7];
+  const chAprend = data.chapters[8];
+  const chCrec = data.chapters[9];
+  const chMetas27 = data.chapters[10];
+  const chCierre = data.chapters[11];
 
   // ---------- Defs: solo gradientes GPU (CERO feGaussianBlur) ----------
   const defs = el('defs', {}, svgEl);
@@ -212,6 +213,43 @@ export function createFrameMorph(svgEl, data) {
   el('line', { x1: metaX, y1: bar1Y - 12, x2: metaX, y2: bar2Y + barH + 12, stroke: '#ffffff', 'stroke-width': '1.5', 'stroke-dasharray': '5 5', opacity: '0.7' }, gFactMeta);
   el('rect', { x: metaX - 84, y: bar1Y - 36, width: '168', height: '24', rx: '6', fill: '#1b2029' }, gFactMeta);
   el('text', { x: metaX, y: bar1Y - 20, 'text-anchor': 'middle', fill: '#d7dbe2', 'font-size': '12.5', 'font-weight': '600' }, gFactMeta).textContent = 'Referencia 2025 (100%)';
+
+  // ========================================================================
+  // 2B. INGRESOS 2025 VS 2026 (MES POR MES · COBRANZA EHS ENE–NOV)
+  // ========================================================================
+  const gIng = el('g', { opacity: '0' }, svgEl);
+  el('rect', { x: mL, y: '166', width: '12', height: '12', rx: '3', fill: '#1c5e98' }, gIng);
+  el('text', { x: mL + 20, y: '177', fill: '#ffffff', 'font-size': '14', 'font-weight': '600', 'font-family': NUM_FONT }, gIng).textContent = '2026';
+  el('rect', { x: mL + 82, y: '166', width: '12', height: '12', rx: '3', fill: '#9ca3af' }, gIng);
+  el('text', { x: mL + 102, y: '177', fill: '#d7dbe2', 'font-size': '14', 'font-weight': '500', 'font-family': NUM_FONT }, gIng).textContent = '2025';
+  el('text', { x: mR, y: '177', 'text-anchor': 'end', fill: '#d7dbe2', 'font-size': '14', 'font-weight': '600' }, gIng).textContent = '7 de 11 meses arriba de 2025';
+
+  const ingMax = chIng.scaleMax;
+  const ingSlot = (mR - mL) / chIng.months.length;
+  [0, 500000, 1000000, 1500000].forEach((tick) => {
+    const y = mB - (tick / ingMax) * mH;
+    el('line', { x1: mL, y1: y, x2: mR, y2: y, stroke: tick === 0 ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.09)' }, gIng);
+    el('text', { x: mL - 14, y: y + 4, 'text-anchor': 'end', fill: '#98a0ae', 'font-size': '12.5', 'font-family': NUM_FONT, style: 'font-variant-numeric: tabular-nums;' }, gIng).textContent = tick === 0 ? '$0' : tick >= 1000000 ? `$${(tick / 1000000).toFixed(1)}M` : `$${tick / 1000}k`;
+  });
+
+  const ingBars = chIng.months.map((m, i) => {
+    const cx = mL + ingSlot * i + ingSlot / 2;
+    const h25 = Math.max(4, (m.y2025 / ingMax) * mH);
+    const h26 = Math.max(4, (m.y2026 / ingMax) * mH);
+    const r25 = el('rect', { x: (cx - 16).toFixed(1), y: mB, width: '14', height: '0', rx: '4', fill: 'url(#gradGrayBar)' }, gIng);
+    const r26 = el('rect', { x: (cx + 2).toFixed(1), y: mB, width: '17', height: '0', rx: '4', fill: 'url(#gradBrandBar)' }, gIng);
+    el('text', { x: cx, y: mB + 26, 'text-anchor': 'middle', fill: m.highlight ? '#ffffff' : '#98a0ae', 'font-size': '13', 'font-weight': m.highlight ? '700' : '500' }, gIng).textContent = m.short;
+    if (m.y2026 < m.y2025) {
+      el('circle', { cx: cx, cy: mB + 40, r: '2.8', fill: '#98a0ae', opacity: '0.8' }, gIng);
+    }
+    if (m.highlight) {
+      el('rect', { x: cx - 34, y: mB - h26 - 36, width: '84', height: '26', rx: '6', fill: '#1b2029' }, gIng);
+      el('text', { x: cx + 8, y: mB - h26 - 19, 'text-anchor': 'middle', fill: '#ffffff', 'font-size': '12', 'font-weight': '700', 'font-family': NUM_FONT, style: 'font-variant-numeric: tabular-nums;' }, gIng).textContent = formatCompactK(m.y2026);
+    }
+    return { r25, r26, h25, h26 };
+  });
+
+  el('text', { x: (mL + mR) / 2, y: '726', 'text-anchor': 'middle', fill: '#98a0ae', 'font-size': '12.5' }, gIng).textContent = 'Enero–noviembre · Solo EHS · Picos 2026 en Junio ($901k) y Octubre ($1.37M)';
 
   // ========================================================================
   // 3. NÚMERO DE SERVICIOS (Cursos 262 vs 273 + Servicios 133 vs 195 + Pendientes)
@@ -407,12 +445,12 @@ export function createFrameMorph(svgEl, data) {
   }
 
   // ========================================================================
-  // RENDER DETERMINISTA POR SCROLL t ∈ [0, 11]
+  // RENDER DETERMINISTA POR SCROLL t ∈ [0, 12]
   // ========================================================================
   function render(t) {
     const pToV = smoothstep(0.42, 1.04, t);
     const vToR = smoothstep(1.72, 2.24, t);
-    const frameExit = 1 - smoothstep(9.82, 10.18, t);
+    const frameExit = 1 - smoothstep(10.82, 11.18, t);
 
     let fx = lerp(0, vBox.x, pToV);
     let fy = lerp(0, vBox.y, pToV);
@@ -481,20 +519,35 @@ export function createFrameMorph(svgEl, data) {
       }
     }
 
+    // 2B. Ingresos 2025 vs 2026 (Cobranza EHS)
+    const ingOp = band(t, 2.86, 3.16, 3.82, 4.08);
+    gIng.setAttribute('opacity', ingOp.toFixed(3));
+    if (ingOp > 0.001) {
+      const ig = smoothstep(2.92, 3.36, t);
+      ingBars.forEach((b) => {
+        const ch25 = b.h25 * ig;
+        const ch26 = b.h26 * ig;
+        b.r25.setAttribute('y', (mB - ch25).toFixed(1));
+        b.r25.setAttribute('height', ch25.toFixed(1));
+        b.r26.setAttribute('y', (mB - ch26).toFixed(1));
+        b.r26.setAttribute('height', ch26.toFixed(1));
+      });
+    }
+
     // 3. Servicios
-    const sOp = band(t, 2.86, 3.16, 3.82, 4.08);
+    const sOp = band(t, 3.86, 4.16, 4.82, 5.08);
     gServ.setAttribute('opacity', sOp.toFixed(3));
     if (sOp > 0.001) {
-      const sg = smoothstep(2.92, 3.34, t);
+      const sg = smoothstep(3.92, 4.34, t);
       sBar25.setAttribute('width', (680 * (chServ.courses.previous / chServ.courses.current) * sg).toFixed(1));
       sBar26.setAttribute('width', (680 * sg).toFixed(1));
     }
 
     // 4. Metas 2026: barra gris debajo de Meta 100%; al cruzarla, toda cambia a azul EHS
-    const m26Op = band(t, 3.86, 4.16, 4.82, 5.08);
+    const m26Op = band(t, 4.86, 5.16, 5.82, 6.08);
     gMetas26.setAttribute('opacity', m26Op.toFixed(3));
     if (m26Op > 0.001) {
-      const totalProg = smoothstep(3.92, 4.44, t) * 680;
+      const totalProg = smoothstep(4.92, 5.44, t) * 680;
       const wStr = totalProg.toFixed(1);
       m26FactGray.setAttribute('width', wStr);
       m26FactBrand.setAttribute('width', wStr);
@@ -504,46 +557,46 @@ export function createFrameMorph(svgEl, data) {
     }
 
     // 5. Volumen y Cartera
-    const cartOp = band(t, 4.86, 5.16, 5.82, 6.08);
+    const cartOp = band(t, 5.86, 6.16, 6.82, 7.08);
     gCartera.setAttribute('opacity', cartOp.toFixed(3));
     if (cartOp > 0.001) {
-      const cg = smoothstep(4.92, 5.36, t);
+      const cg = smoothstep(5.92, 6.36, t);
       areaBars.forEach((a) => a.bar.setAttribute('width', (a.targetW * cg).toFixed(1)));
     }
 
     // 6. Personas 2025 vs 2026: puntos se encienden uno por uno al avanzar el scroll
-    const perOp = band(t, 5.86, 6.16, 6.82, 7.08);
+    const perOp = band(t, 6.86, 7.16, 7.82, 8.08);
     gPersonas.setAttribute('opacity', perOp.toFixed(3));
     if (perOp > 0.001) {
       dots2025.forEach((dot, idx) => {
-        const start = 5.96 + idx * 0.055;
+        const start = 6.96 + idx * 0.055;
         dot.setAttribute('opacity', smoothstep(start, start + 0.06, t).toFixed(3));
       });
       dots2026.forEach((dot, idx) => {
-        const start = 6.14 + idx * 0.042;
+        const start = 7.14 + idx * 0.042;
         dot.setAttribute('opacity', smoothstep(start, start + 0.06, t).toFixed(3));
       });
     }
 
     // 7. Qué aprendimos
-    gAprend.setAttribute('opacity', band(t, 6.86, 7.16, 7.82, 8.08).toFixed(3));
+    gAprend.setAttribute('opacity', band(t, 7.86, 8.16, 8.82, 9.08).toFixed(3));
 
     // 8. Porcentaje de crecimiento (3 barras principales)
-    const crOp = band(t, 7.86, 8.16, 8.82, 9.08);
+    const crOp = band(t, 8.86, 9.16, 9.82, 10.08);
     gCrec.setAttribute('opacity', crOp.toFixed(3));
     if (crOp > 0.001) {
-      const cg = smoothstep(7.92, 8.38, t);
+      const cg = smoothstep(8.92, 9.38, t);
       crecBars.forEach((c) => c.b.setAttribute('width', (c.targetW * cg).toFixed(1)));
     }
 
     // 9. Metas 2027
-    gMetas27.setAttribute('opacity', band(t, 8.86, 9.16, 9.82, 10.08).toFixed(3));
+    gMetas27.setAttribute('opacity', band(t, 9.86, 10.16, 10.82, 11.08).toFixed(3));
 
     // 10. Cierre (3 líneas convergentes)
-    const clOp = smoothstep(9.86, 10.18, t);
+    const clOp = smoothstep(10.86, 11.18, t);
     gClose.setAttribute('opacity', clOp.toFixed(3));
     if (clOp > 0.001) {
-      const ld = smoothstep(9.94, 10.56, t);
+      const ld = smoothstep(10.94, 11.56, t);
       closeLines.forEach((pe) => pe.setAttribute('stroke-dashoffset', (720 * (1 - ld)).toFixed(1)));
     }
   }

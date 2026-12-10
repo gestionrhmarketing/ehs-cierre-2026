@@ -56,12 +56,12 @@ export const PRESENTATION_DATA = Object.freeze({
       ],
     },
 
-    // 03. Desglose de mes por mes (2025 vs 2026)
+    // 03. Desglose de mes por mes (1.5 · Facturación 2025 vs 2026)
     {
-      id: 'ingresos-mensual',
+      id: 'facturacion-mensual',
       index: 3,
       label: 'Desglose mes por mes',
-      kicker: '02 · Desglose de mes por mes',
+      kicker: '01.5 · Desglose de mes por mes',
       title: 'Facturación mes por mes 2025 vs. 2026',
       periodLabel: 'Enero–diciembre · Misma escala en MXN',
       summary: 'Cuatro meses de 2026 superaron $1,000,000 MXN (Mayo, Octubre, Noviembre y Diciembre)',
@@ -85,6 +85,42 @@ export const PRESENTATION_DATA = Object.freeze({
         { month: 'Octubre', amount: 1151249.00 },
         { month: 'Mayo', amount: 1022923.00 },
       ],
+    },
+
+    // 04. Ingresos 2025 vs 2026 (Mes por mes — Cobranza EHS)
+    {
+      id: 'ingresos-mensual',
+      index: 4,
+      label: 'Ingresos 25 vs 26',
+      kicker: '02 · Ingresos 2025 vs 2026 (Mes por mes)',
+      title: 'Ingresos cobrados mes por mes',
+      periodLabel: 'Enero–noviembre · Solo EHS · Misma escala en MXN',
+      summary: 'Ingresos efectivamente cobrados EHS: $7,230,315.44 MXN en 2026 frente a $6,210,057.28 MXN en 2025 (+$1,020,258.16 MXN)',
+      totals: {
+        y2025: 6210057.28,
+        y2026: 7230315.44,
+        diff: 1020258.16,
+      },
+      scaleMax: 1500000,
+      unit: 'MXN',
+      months: [
+        { short: 'Ene', name: 'Enero', y2025: 424757.20, y2026: 372820.52, highlight: false },
+        { short: 'Feb', name: 'Febrero', y2025: 107715.28, y2026: 423869.80, highlight: false },
+        { short: 'Mar', name: 'Marzo', y2025: 302423.60, y2026: 26545.44, highlight: false },
+        { short: 'Abr', name: 'Abril', y2025: 587650.20, y2026: 435419.92, highlight: false },
+        { short: 'May', name: 'Mayo', y2025: 459445.84, y2026: 704247.60, highlight: false },
+        { short: 'Jun', name: 'Junio', y2025: 597618.84, y2026: 900566.00, highlight: true },
+        { short: 'Jul', name: 'Julio', y2025: 914988.28, y2026: 725183.55, highlight: false },
+        { short: 'Ago', name: 'Agosto', y2025: 512116.80, y2026: 644237.23, highlight: false },
+        { short: 'Sep', name: 'Septiembre', y2025: 657206.12, y2026: 896331.74, highlight: false },
+        { short: 'Oct', name: 'Octubre', y2025: 1095437.88, y2026: 1371324.88, highlight: true },
+        { short: 'Nov', name: 'Noviembre', y2025: 550697.24, y2026: 729768.76, highlight: false },
+      ],
+      highlights: [
+        { month: 'Octubre', amount: 1371324.88 },
+        { month: 'Junio', amount: 900566.00 },
+      ],
+      note: 'Cobranza efectivamente cobrada de EHS (enero–noviembre); 7 de 11 meses superaron a 2025.',
     },
 
     // 04. Número de Servicios
