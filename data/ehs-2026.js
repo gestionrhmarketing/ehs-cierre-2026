@@ -56,13 +56,13 @@ export const PRESENTATION_DATA = Object.freeze({
       ],
     },
 
-    // 03. Ingresos / Facturación 2025 vs 2026 (Mes por mes)
+    // 03. Desglose de mes por mes (2025 vs 2026)
     {
       id: 'ingresos-mensual',
       index: 3,
-      label: 'Mes por mes',
-      kicker: '02 · Desglose mes por mes (2025 vs. 2026)',
-      title: 'Evolución mensual 2025 vs. 2026',
+      label: 'Desglose mes por mes',
+      kicker: '02 · Desglose de mes por mes',
+      title: 'Facturación mes por mes 2025 vs. 2026',
       periodLabel: 'Enero–diciembre · Misma escala en MXN',
       summary: 'Cuatro meses de 2026 superaron $1,000,000 MXN (Mayo, Octubre, Noviembre y Diciembre)',
       scaleMax: 1300000,
@@ -85,7 +85,6 @@ export const PRESENTATION_DATA = Object.freeze({
         { month: 'Octubre', amount: 1151249.00 },
         { month: 'Mayo', amount: 1022923.00 },
       ],
-      ingresosNote: 'Ingresos mes por mes (flujo cobrado): espacio reservado, pendiente de captura en el reporte.',
     },
 
     // 04. Número de Servicios
@@ -153,53 +152,34 @@ export const PRESENTATION_DATA = Object.freeze({
       note: 'Cada cifra corresponde a un indicador independiente reportado en el cierre anual de consultoría.',
     },
 
-    // 07. Quiénes éramos y quiénes somos
-    {
-      id: 'identidad',
-      index: 7,
-      label: 'Quiénes somos',
-      kicker: '06 · Quiénes éramos y quiénes somos',
-      title: 'Del Top 10 al Top 5 en el Estado de México',
-      periodLabel: 'Posicionamiento competitivo 2025 → 2026',
-      before: {
-        year: '2025 · Quiénes éramos',
-        summary: 'En 2025 competíamos entre los primeros 10 lugares en el Estado de México, operando con un equipo de 6 colaboradores enfocado en consolidar nuestra presencia.',
-      },
-      now: {
-        year: '2026 · Quiénes somos',
-        summary: 'Al día de hoy nos encontramos entre los primeros 5 lugares de los proveedores de servicios de seguridad e higiene en el Estado de México, con un equipo fortalecido de 10 colaboradores.',
-      },
-      quote: 'Pasamos de competir entre los primeros 10 lugares a posicionarnos hoy dentro de los primeros 5 proveedores de seguridad e higiene en el Estado de México.',
-    },
-
-    // 08. Cuántas personas éramos en 2025 y cuántas somos en 2026
+    // 07. Cuántas personas éramos en 2025 y cuántas somos en 2026
     {
       id: 'personas',
-      index: 8,
+      index: 7,
       label: 'Equipo 25 vs 26',
-      kicker: '07 · Equipo de trabajo',
+      kicker: '06 · Equipo de trabajo',
       title: 'Cuántas personas éramos y cuántas somos',
       periodLabel: 'Plantilla de colaboradores · 2025 vs. 2026',
       y2025: {
-        count: 6,
-        display: '6',
-        label: '6 colaboradores en 2025',
+        count: 3,
+        display: '3',
+        label: '3 colaboradores en 2025',
         note: 'Equipo base con el que arrancamos el crecimiento operativo.',
       },
       y2026: {
         count: 10,
         display: '10',
         label: '10 colaboradores en 2026',
-        note: 'Cuatro integrantes adicionales para ampliar capacidad y respuesta técnica.',
+        note: 'Siete integrantes adicionales para ampliar capacidad y respuesta técnica.',
       },
     },
 
-    // 09. Qué aprendimos en el 2026
+    // 08. Qué aprendimos en el 2026
     {
       id: 'aprendizaje',
-      index: 9,
+      index: 8,
       label: 'Qué aprendimos',
-      kicker: '08 · Qué aprendimos en el 2026',
+      kicker: '07 · Qué aprendimos en el 2026',
       title: 'Protagonistas de nuestro crecimiento',
       periodLabel: 'Aprendizajes clave del equipo · 2026',
       coreLearning: 'Hoy nuestros colaboradores no solo forman parte de la empresa, se sienten protagonistas de su crecimiento; han reconocido que cada aportación cuenta, que sus conocimientos, habilidades y experiencias tienen un valor único y que cada persona contribuye a construir una empresa más sólida, competitiva y exitosa.',
@@ -211,30 +191,29 @@ export const PRESENTATION_DATA = Object.freeze({
       ],
     },
 
-    // 10. Porcentaje de Crecimiento vs. el año anterior
+    // 09. Porcentaje de Crecimiento vs. el año anterior
     {
       id: 'crecimiento',
-      index: 10,
+      index: 9,
       label: 'Crecimiento vs 2025',
-      kicker: '09 · Porcentaje de crecimiento vs. el año anterior',
+      kicker: '08 · Porcentaje de crecimiento vs. el año anterior',
       title: 'Crecimiento 2026 frente a 2025',
       periodLabel: 'Indicadores reportados · Sin utilidad ni margen',
       headlinePct: '+18%',
       headlineLabel: 'Crecimiento del 18% en facturación',
       metrics: [
-        { label: 'Plantilla de colaboradores (6 → 10)', value: '+66.7%', pctBar: 100 },
-        { label: 'Servicios ejecutados (133 → 195)', value: '+46.6%', pctBar: 74 },
-        { label: 'Crecimiento en facturación (reportado)', value: '+18.0%', pctBar: 44 },
-        { label: 'Cursos impartidos (262 → 273)', value: '+4.2%', pctBar: 22 },
+        { label: 'Servicios ejecutados (133 → 195)', value: '+46.6%', pctBar: 100 },
+        { label: 'Crecimiento en facturación (reportado)', value: '+18.0%', pctBar: 52 },
+        { label: 'Cursos impartidos (262 → 273)', value: '+4.2%', pctBar: 24 },
       ],
     },
 
-    // 11. Metas para el 2027
+    // 10. Metas para el 2027
     {
       id: 'metas-2027',
-      index: 11,
+      index: 10,
       label: 'Metas 2027',
-      kicker: '10 · Metas para el 2027',
+      kicker: '09 · Metas para el 2027',
       title: 'Metas y prioridades para 2027',
       periodLabel: 'Plan de crecimiento sostenible · EHS Integral',
       areaPriorities: [
@@ -252,10 +231,10 @@ export const PRESENTATION_DATA = Object.freeze({
       ],
     },
 
-    // 12. Cierre
+    // 11. Cierre
     {
       id: 'cierre',
-      index: 12,
+      index: 11,
       label: 'Cierre',
       kicker: 'EHS Integral · Rumbo a 2027',
       titleItalic: 'Cada aportación cuenta',
