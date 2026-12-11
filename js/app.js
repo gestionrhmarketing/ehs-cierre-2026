@@ -127,14 +127,6 @@ function buildDesktopScenes(container, data) {
             <span>Servicios ejecutados (vs. ${c4.services.previous} en 2025)</span>
             <strong>${c4.services.current} (+${c4.services.delta})</strong>
           </div>
-          <div class="metric-row">
-            <span>Normas entregadas</span>
-            <strong style="color:var(--text-muted)">${c4.norms.label}</strong>
-          </div>
-          <div class="metric-row">
-            <span>Clientes de RH</span>
-            <strong style="color:var(--text-muted)">${c4.clientsRH.label}</strong>
-          </div>
         </div>
       </div>
       <div></div>
@@ -356,8 +348,6 @@ function buildStaticFlow(container, data) {
       <div class="flow-grid-2">
         <div class="flow-stat"><div class="flow-stat-val">${c4.courses.previous} → ${c4.courses.current}</div><div class="flow-stat-label">Cursos impartidos (+${c4.courses.delta})</div></div>
         <div class="flow-stat"><div class="flow-stat-val">${c4.services.previous} → ${c4.services.current}</div><div class="flow-stat-label">Servicios ejecutados (+${c4.services.delta})</div></div>
-        <div class="flow-stat"><div class="flow-stat-val">—</div><div class="flow-stat-label">Normas entregadas (${c4.norms.label})</div></div>
-        <div class="flow-stat"><div class="flow-stat-val">—</div><div class="flow-stat-label">Clientes de RH (${c4.clientsRH.label})</div></div>
       </div>
     </section>
 

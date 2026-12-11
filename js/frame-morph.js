@@ -264,21 +264,17 @@ export function createFrameMorph(svgEl, data) {
   const sBar26 = el('rect', { x: '816', y: '254', width: '0', height: '52', rx: '8', fill: 'url(#gradBrandBar)' }, gServ);
   el('text', { x: '834', y: '287', fill: '#ffffff', 'font-size': '22', 'font-weight': '700', 'font-family': NUM_FONT }, gServ).textContent = '2026 · 273 cursos (+11)';
 
-  el('text', { x: '816', y: '364', fill: '#98a0ae', 'font-size': '13.5', 'font-weight': '600', 'letter-spacing': '1.6' }, gServ).textContent = 'SERVICIOS, NORMAS Y CARTERA (2025 VS. 2026)';
+  el('text', { x: '816', y: '364', fill: '#98a0ae', 'font-size': '13.5', 'font-weight': '600', 'letter-spacing': '1.6' }, gServ).textContent = 'SERVICIOS Y CARTERA (2025 VS. 2026)';
   const servCards = [
     { x: 816, y: 386, w: 328, h: 148, big: '195', lbl: 'Servicios 2026 (vs. 133 en 2025)', accent: true },
     { x: 1168, y: 386, w: 328, h: 148, big: '63', lbl: 'Clientes atendidos en 2026', accent: false },
-    { x: 816, y: 554, w: 212, h: 122, big: '32', lbl: 'Clientes nuevos', accent: false },
-    { x: 1050, y: 554, w: 212, h: 122, big: '—', lbl: 'Normas entregadas', accent: false },
-    { x: 1284, y: 554, w: 212, h: 122, big: '—', lbl: 'Clientes de RH', accent: false },
+    { x: 816, y: 554, w: 680, h: 122, big: '32', lbl: 'Clientes nuevos generados en 2026', accent: false },
   ];
   servCards.forEach((c) => {
     el('rect', { x: c.x, y: c.y, width: c.w, height: c.h, rx: '10', fill: c.accent ? 'rgba(28,94,152,0.26)' : 'rgba(28,33,43,0.9)' }, gServ);
-    el('text', { x: c.x + 24, y: c.y + (c.h > 130 ? 74 : 62), fill: c.big === '—' ? '#98a0ae' : '#ffffff', 'font-size': c.h > 130 ? '54' : '42', 'font-weight': '700', 'font-family': NUM_FONT, style: 'font-variant-numeric: tabular-nums;' }, gServ).textContent = c.big;
+    el('text', { x: c.x + 24, y: c.y + (c.h > 130 ? 74 : 62), fill: '#ffffff', 'font-size': c.h > 130 ? '54' : '42', 'font-weight': '700', 'font-family': NUM_FONT, style: 'font-variant-numeric: tabular-nums;' }, gServ).textContent = c.big;
     el('text', { x: c.x + 24, y: c.y + c.h - 24, fill: '#d7dbe2', 'font-size': '14', 'font-weight': '500' }, gServ).textContent = c.lbl;
   });
-  el('rect', { x: '816', y: '696', width: '680', height: '66', rx: '10', fill: 'rgba(24,28,36,0.9)' }, gServ);
-  el('text', { x: '840', y: '735', fill: '#d7dbe2', 'font-size': '15', 'font-weight': '500' }, gServ).textContent = 'Normas entregadas y Clientes de RH: rubros reservados pendientes de captura.';
 
   // ========================================================================
   // 4. METAS 2026 (barra gris debajo de Meta 100%; al cruzarla, toda cambia a azul EHS)
@@ -368,7 +364,7 @@ export function createFrameMorph(svgEl, data) {
   }
 
   el('rect', { x: '816', y: '616', width: '680', height: '66', rx: '10', fill: 'rgba(24,28,36,0.9)' }, gPersonas);
-  el('text', { x: '1156', y: '655', 'text-anchor': 'middle', fill: '#d7dbe2', 'font-size': '15' }, gPersonas).textContent = 'De 3 colaboradores en 2025 a 10 colaboradores en 2026 (+7 integrantes).';
+  el('text', { x: '1156', y: '655', 'text-anchor': 'middle', fill: '#d7dbe2', 'font-size': '15' }, gPersonas).textContent = 'De 6 colaboradores en 2025 a 10 colaboradores en 2026 (+4 integrantes).';
 
   // ========================================================================
   // 8. QUÉ APRENDIMOS EN EL 2026 (4 aprendizajes)
